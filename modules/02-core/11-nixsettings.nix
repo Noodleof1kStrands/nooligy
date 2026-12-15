@@ -81,7 +81,6 @@
 
     services.nix-connect.registration = {
       repository = "path:${config.environment.variables.OJUNY_REPO_PATH}";
-      branch = "main";
       host = config.networking.hostName;
     };
 
