@@ -95,16 +95,7 @@
 
     services.ojuny-welcome.enable = true;
 
-    ojuny.gpu = lib.mkForce "none";
+    ojuny.gpu = lib.mkForce "generic";
     ojuny.patches = lib.mkForce true;
-
-    ojuny.hardware.gpu.detected = lib.mkForce "unknown";
-    ojuny.hardware.gpu.managed = lib.mkForce false;
-    ojuny.hardware.gpu.source = lib.mkForce "unknown";
-    ojuny.hardware.gpu.legacyIntel = lib.mkForce false;
-    ojuny.hardware.detectedModel = lib.mkForce "";
-    ojuny.hardware.detectedProfile = lib.mkForce "unmatched";
-    ojuny.hardware.detectedState = lib.mkForce "unmatched";
-    hardware.facter.reportPath = lib.mkForce null;
   };
 }
