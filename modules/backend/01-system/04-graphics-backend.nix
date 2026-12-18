@@ -27,6 +27,11 @@
         "hybrid-intel-nvidia"
         "hybrid-amd-nvidia"
       ];
+      nvidiaBranch =
+        if config.ojuny.gpuNvidia.branch == "auto" then
+          config.ojuny.hardware.gpu.nvidiaBranch
+        else
+          config.ojuny.gpuNvidia.branch;
       nvidiaHybrid = lib.elem gpu [
         "hybrid-intel-nvidia"
         "hybrid-amd-nvidia"
@@ -41,15 +46,19 @@
         "hybrid-amd-nvidia"
         "hybrid-intel-amd"
       ];
-      nouveau = config.ojuny.gpuNvidia.branch == "nouveau";
+      nouveau = nvidiaBranch == "nouveau";
       nvidiaProprietary = nvidiaSelected && !nouveau;
       amdDriver = if config.ojuny.gpuAmd.legacy then "radeon" else "amdgpu";
 
       nvidiaPackage =
-        if config.ojuny.gpuNvidia.branch == "latest" then
+        if nvidiaBranch == "latest" then
           config.boot.kernelPackages.nvidiaPackages.latest
-        else if config.ojuny.gpuNvidia.branch == "legacy_580" then
+        else if nvidiaBranch == "legacy_580" then
           config.boot.kernelPackages.nvidiaPackages.legacy_580
+        else if nvidiaBranch == "legacy_470" then
+          config.boot.kernelPackages.nvidiaPackages.legacy_470
+        else if nvidiaBranch == "legacy_390" then
+          config.boot.kernelPackages.nvidiaPackages.legacy_390
         else
           config.boot.kernelPackages.nvidiaPackages.production;
 
@@ -221,19 +230,22 @@
 
       options.ojuny.gpuNvidia.branch = lib.mkOption {
         type = lib.types.enum [
+          "auto"
           "production"
           "latest"
           "legacy_580"
+          "legacy_470"
+          "legacy_390"
           "nouveau"
         ];
-        default = "production";
-        description = "NVIDIA driver branch. Production is 595 and latest is 615. Legacy 580 covers Maxwell, Pascal and Volta. Nouveau uses the open-source Mesa stack.";
+        default = "auto";
+        description = "NVIDIA driver branch. Auto detects legacy Fermi and Kepler branches from the PCI device ID. Production is 595 and latest is 615. Legacy 580 covers Maxwell, Pascal and Volta, legacy 470 covers Kepler, legacy 390 covers Fermi. Nouveau uses Mesa and NVK.";
       };
 
       options.ojuny.gpuNvidia.open = lib.mkOption {
         type = lib.types.bool;
         default = false;
-        description = "Use the open NVIDIA kernel modules. Ignored for legacy 580 and Nouveau.";
+        description = "Use the open NVIDIA kernel modules. Ignored for legacy branches and Nouveau.";
       };
 
       options.ojuny.gpuIntel.legacy = lib.mkOption {
@@ -346,7 +358,7 @@
           && (nvidiaProprietary || (config.ojuny.gpuCompute == "nvidia-datacenter" && !nvidiaSelected))
         ) (if nvidiaProprietary then nvidiaPackage else config.boot.kernelPackages.nvidiaPackages.dc);
         hardware.nvidia.open = lib.mkIf (!managed && nvidiaProprietary) (
-          config.ojuny.gpuNvidia.open && config.ojuny.gpuNvidia.branch != "legacy_580"
+          config.ojuny.gpuNvidia.open && lib.elem nvidiaBranch [ "production" "latest" ]
         );
         hardware.nvidia.modesetting.enable = lib.mkIf (!managed && nvidiaProprietary) true;
 

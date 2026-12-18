@@ -34,6 +34,14 @@ let
           type = lib.types.bool;
           default = false;
         };
+        nvidiaBranch = lib.mkOption {
+          type = lib.types.enum [
+            "production"
+            "legacy_390"
+            "legacy_470"
+          ];
+          default = "production";
+        };
         busIds = lib.mkOption {
           type = lib.types.attrs;
           default = {
