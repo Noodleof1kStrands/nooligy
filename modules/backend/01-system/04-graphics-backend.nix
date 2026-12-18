@@ -128,7 +128,9 @@
         GSK_RENDERER = "cairo";
         WEBKIT_DISABLE_COMPOSITING_MODE = "1";
         VK_DRIVER_FILES = "${pkgs.mesa}/share/vulkan/icd.d/lvp_icd.x86_64.json";
+        WLR_RENDERER = "pixman";
         WLR_RENDERER_ALLOW_SOFTWARE = "1";
+        QT_QUICK_BACKEND = "software";
         QSG_RENDER_LOOP = "basic";
       };
 

@@ -161,6 +161,8 @@ let
     "GSK_RENDERER"
     "WEBKIT_DISABLE_COMPOSITING_MODE"
     "VK_DRIVER_FILES"
+    "WLR_RENDERER"
+    "QT_QUICK_BACKEND"
   ];
   hasSoftwareEnv = config: builtins.all (name: envVar config name != null) softwareVars;
   hasSoftGL = config:
@@ -169,6 +171,8 @@ let
     in
     envVar config "LIBGL_ALWAYS_SOFTWARE" == "1"
     && envVar config "QSG_RENDER_LOOP" == "basic"
+    && envVar config "WLR_RENDERER" == "pixman"
+    && envVar config "QT_QUICK_BACKEND" == "software"
     && vk != null
     && lib.hasSuffix "/lvp_icd.x86_64.json" vk;
 
@@ -221,7 +225,7 @@ let
       ok = !pageProfile.hardware.graphics.enable && !pageProfile.hardware.enableRedistributableFirmware;
     }
     {
-      name = "software fallback must force Mesa, GTK, WebKit and Vulkan software rendering";
+      name = "software fallback must force Pixman, Qt Quick software, Mesa, GTK, WebKit and Vulkan software rendering";
       ok = hasSoftwareEnv softwareNone && hasSoftGL softwareNone;
     }
     {
@@ -248,6 +252,8 @@ let
       name = "non-legacy Intel must keep the threaded hardware path";
       ok =
         envVar hardwareIntel "LIBGL_ALWAYS_SOFTWARE" == null
+        && envVar hardwareIntel "WLR_RENDERER" == null
+        && envVar hardwareIntel "QT_QUICK_BACKEND" == null
         && envVar hardwareIntel "QSG_RENDER_LOOP" == "threaded";
     }
   ];
