@@ -130,8 +130,8 @@
         VK_DRIVER_FILES = "${pkgs.mesa}/share/vulkan/icd.d/lvp_icd.x86_64.json";
         WLR_RENDERER = "pixman";
         WLR_RENDERER_ALLOW_SOFTWARE = "1";
-        QT_QUICK_BACKEND = "software";
-        QSG_RENDER_LOOP = "basic";
+        QSG_RHI_BACKEND = "opengl";
+        QS_RENDER_THREAD = "0";
       };
 
       drivers =
@@ -384,7 +384,7 @@
           (lib.mkIf (gpu == "none") softwareRenderingEnv)
           (lib.mkIf (intelSelected && legacyIntel) softwareRenderingEnv)
           (lib.mkIf (gpu != "none" && !(intelSelected && legacyIntel)) {
-            QSG_RENDER_LOOP = "threaded";
+            QS_RENDER_THREAD = "1";
           })
           (lib.mkIf intelSelected {
             LIBVA_DRIVER_NAME = if legacyIntel then "i965" else "iHD";

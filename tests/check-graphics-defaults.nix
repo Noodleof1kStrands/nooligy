@@ -162,7 +162,8 @@ let
     "WEBKIT_DISABLE_COMPOSITING_MODE"
     "VK_DRIVER_FILES"
     "WLR_RENDERER"
-    "QT_QUICK_BACKEND"
+    "QSG_RHI_BACKEND"
+    "QS_RENDER_THREAD"
   ];
   hasSoftwareEnv = config: builtins.all (name: envVar config name != null) softwareVars;
   hasSoftGL = config:
@@ -170,9 +171,9 @@ let
       vk = envVar config "VK_DRIVER_FILES";
     in
     envVar config "LIBGL_ALWAYS_SOFTWARE" == "1"
-    && envVar config "QSG_RENDER_LOOP" == "basic"
+    && envVar config "QSG_RHI_BACKEND" == "opengl"
+    && envVar config "QS_RENDER_THREAD" == "0"
     && envVar config "WLR_RENDERER" == "pixman"
-    && envVar config "QT_QUICK_BACKEND" == "software"
     && vk != null
     && lib.hasSuffix "/lvp_icd.x86_64.json" vk;
 
@@ -225,7 +226,7 @@ let
       ok = !pageProfile.hardware.graphics.enable && !pageProfile.hardware.enableRedistributableFirmware;
     }
     {
-      name = "software fallback must force Pixman, Qt Quick software, Mesa, GTK, WebKit and Vulkan software rendering";
+      name = "software fallback must force Pixman, Dux Qt OpenGL software rendering, Mesa, GTK, WebKit and Vulkan software paths";
       ok = hasSoftwareEnv softwareNone && hasSoftGL softwareNone;
     }
     {
@@ -253,8 +254,8 @@ let
       ok =
         envVar hardwareIntel "LIBGL_ALWAYS_SOFTWARE" == null
         && envVar hardwareIntel "WLR_RENDERER" == null
-        && envVar hardwareIntel "QT_QUICK_BACKEND" == null
-        && envVar hardwareIntel "QSG_RENDER_LOOP" == "threaded";
+        && envVar hardwareIntel "QSG_RHI_BACKEND" == null
+        && envVar hardwareIntel "QS_RENDER_THREAD" == "1";
     }
   ];
 

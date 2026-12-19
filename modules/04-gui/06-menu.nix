@@ -95,11 +95,20 @@
       "trigger.capture.edit" = {
         icon = "edit";
         label = "Capture and Annotate";
-        aliases = [
-          "annotate"
-          "satty"
-        ];
-        action = "ojuny-screenshot-edit region";
+        aliases = [ "annotate" ];
+        action = "dms screenshot draw";
+      };
+      "trigger.annotate" = {
+        icon = "draw";
+        label = "Live Annotate";
+        aliases = [ "live-annotate" ];
+        action = "dms ipc call annotate toggle";
+      };
+      "trigger.annotate.passthrough" = {
+        icon = "mouse";
+        label = "Annotation Click-Through";
+        aliases = [ "annotation-passthrough" ];
+        action = "dms ipc call annotate passthrough";
       };
       "trigger.capture.ocr" = {
         icon = "document_scanner";
