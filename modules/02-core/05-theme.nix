@@ -39,7 +39,7 @@
         stylix.opacity.popups = 1.0;
 
         # @option widget = "wallpaper"; wallpaperDir = "./wallpapers"; presetSource = "ojuny-desktop"; presetOption = "desktop.ojuny.wallpaper"; label = "Wallpaper"; group = "Wallpaper"; nullable = false; groupOrder = 15; order = 10; applyCommand = "case %%val%% in */*) dms ipc call wallpaper set %%val%% ;; esac";
-        ojuny.style.wallpaperPreset = "default";
+        ojuny.style.wallpaperPreset = ./wallpapers/26443952.jpg;
 
         # @option widget = "switch"; label = "Include bundled wallpapers in cycling"; group = "Wallpaper"; groupOrder = 15; order = 20;
         ojuny.style.wallpaperCycleIncludeBuiltins = true;

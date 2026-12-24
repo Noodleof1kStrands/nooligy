@@ -19,7 +19,7 @@
 
       config = {
         # @option widget = "dropdown"; label = "Kernel"; group = "Kernel"; groupOrder = 5; order = 10; choices = [ "lts" "latest" "zen" "cachyos-latest" "cachyos-lts" "facter" "Derived Minimal (Experimental)" ]; description = "LTS is the nixpkgs default LTS kernel and the default. Latest follows nixpkgs unstable. Zen is the nixpkgs Zen kernel. CachyOS latest and LTS use the nix-cachyos-kernel input. Facter uses the kernel supplied by the detected nixos-hardware profile, or LTS when the profile supplies none. The other choices override a profile kernel. Derived Minimal (Experimental) builds a custom kernel from a pinned 7.3 base using the detected hardware and the enabled features; it is built locally, is not cached, and can omit hardware support.";
-        ojuny.kernel = "lts";
+        ojuny.kernel = "cachyos-latest";
 
         # @option widget = "switch"; label = "Wi-Fi support"; group = "Derived Minimal"; groupOrder = 6; order = 10; visibleWhen.path = "ojuny.kernel"; visibleWhen.equals = "Derived Minimal (Experimental)"; description = "Include the Wi-Fi stack and drivers even when no wireless adapter is detected. Use this for a USB Wi-Fi dongle. A detected adapter includes it automatically.";
         ojuny.derivedKernel.wifi = false;
@@ -127,7 +127,7 @@
         networking.hostName = "angelique-pc";
 
         # @option widget = "switch"; label = "Automatic time zone"; group = "Time and locale"; groupOrder = 20; order = 5; description = "Use automatic-timezoned and geoclue2 to set the time zone from location.";
-        ojuny.time.auto = false;
+        ojuny.time.auto = true;
 
         # @option widget = "dropdown"; label = "Time zone"; group = "Time and locale"; description = "A name from the tz database."; choices = [ "Europe/Amsterdam" "Europe/London" "Europe/Berlin" "UTC" "America/New_York" "America/Los_Angeles" "Asia/Tokyo" "Asia/Shanghai" "Australia/Sydney" ]; applyCommand = "timedatectl set-timezone %%val%%"; visibleWhen.path = "ojuny.time.auto"; visibleWhen.equals = false;
         time.timeZone = "Europe/Amsterdam";
