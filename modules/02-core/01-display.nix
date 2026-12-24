@@ -20,6 +20,33 @@
         # Monitors
         # @option widget = "monitors"; label = "Monitors"; group = "Monitors"; groupOrder = 10; disabledFeatures = [ "match" "mirror" "priority" "modeline" "power" "reflection" "focusAtStartup" "brightness" "autoHdr" "color.profile" "color.wideGamut" "color.bitDepth" "hdr.sdrBrightness" "hdr.sdrSaturation" "hdr.sdrMinLuminance" "hdr.sdrMaxLuminance" "hdr.sdrEotf" "sync.allowTearing" "sync.maxRenderTime" "render" "signal" "reserved" "hotCorners" "background" ]; description = "Drag monitors to set their position. The output name is the identity; replace a monitor by removing the old row and adding the new one. Auto rotation uses iio-sensor-proxy on a convertible and does nothing without an accelerometer.";
         services.nix-settings-gui.monitors = {
+          "HDMI-A-1" = {
+            width = 1920;
+            height = 1080;
+            refresh = 60;
+            xPos = 1756;
+            yPos = 132;
+            scale = 1.00;
+            transform = "normal";
+          };
+          "DP-2" = {
+            width = 1920;
+            height = 1080;
+            refresh = 60;
+            xPos = 3676;
+            yPos = -247;
+            scale = 1.00;
+            transform = "90";
+          };
+          "DP-1" = {
+            width = 1920;
+            height = 1080;
+            refresh = 60;
+            xPos = -164;
+            yPos = 132;
+            scale = 1.00;
+            transform = "normal";
+          };
         };
 
         # Tearing and HDR

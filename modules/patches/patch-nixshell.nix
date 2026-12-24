@@ -31,7 +31,7 @@
     {
       options.ojuny.patch.nixshell.enable = lib.mkEnableOption "the nix shell preset patch";
       # @option widget = "switch"; label = "Nix Shell patch"; group = "Patches"; description = "Enable the Nix Shell patch.";
-      config.ojuny.patch.nixshell.enable = false;
+      config.ojuny.patch.nixshell.enable = true;
 
       imports = [ self.modules.nixos.nixshell-backend ];
     };

@@ -44,7 +44,7 @@
           # @option widget = "switch"; label = "Lightcraft"; group = "Craft apps";
           lightcraft.enable = false;
           # @option widget = "switch"; label = "PDFcraft"; group = "Craft apps";
-          pdfcraft.enable = false;
+          pdfcraft.enable = true;
           # @option widget = "switch"; label = "Effectcraft"; group = "Craft apps";
           effectcraft.enable = false;
           # @option widget = "switch"; label = "Designcraft"; group = "Craft apps";
@@ -52,13 +52,13 @@
           # @option widget = "switch"; label = "Filmcraft"; group = "Craft apps";
           filmcraft.enable = false;
           # @option widget = "switch"; label = "Gridcraft"; group = "Craft apps";
-          gridcraft.enable = false;
+          gridcraft.enable = true;
           # @option widget = "switch"; label = "Soundcraft"; group = "Craft apps";
           soundcraft.enable = false;
           # @option widget = "switch"; label = "Cadcraft"; group = "Craft apps";
           cadcraft.enable = false;
           # @option widget = "switch"; label = "Wordcraft"; group = "Craft apps";
-          wordcraft.enable = false;
+          wordcraft.enable = true;
           # @option widget = "switch"; label = "Deckcraft"; group = "Craft apps";
           deckcraft.enable = false;
           # @option widget = "switch"; label = "Figcraft"; group = "Craft apps";
@@ -129,7 +129,7 @@
     {
       config = {
         # @option widget = "switch"; label = "Obsidian"; group = "Obsidian"; groupOrder = 10; order = 10; description = "Install Obsidian. Off by default because it is proprietary.";
-        ojuny.apps.obsidian.enable = false;
+        ojuny.apps.obsidian.enable = true;
 
         # @option widget = "list"; itemType = "string"; label = "Vault names"; group = "Obsidian"; groupOrder = 10; order = 20; visibleWhen.path = "ojuny.apps.obsidian.enable"; visibleWhen.equals = true; description = "Exact vault names to theme. A vault created after the last rebuild is not themed until its name is added.";
         ojuny.apps.obsidian.vaults = [ ];

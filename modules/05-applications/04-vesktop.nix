@@ -23,7 +23,7 @@
 
       config = {
         # @option widget = "switch"; label = "Vesktop (Discord)"; group = "Vesktop"; groupOrder = 10; order = 1;
-        ojuny.apps.vesktop.enable = false;
+        ojuny.apps.vesktop.enable = true;
 
         # @option widget = "switch"; label = "Autostart on boot"; group = "Vesktop"; groupOrder = 10; order = 2; visibleWhen.path = "ojuny.apps.vesktop.enable"; visibleWhen.equals = true; description = "Start Vesktop minimized when the desktop session opens.";
         ojuny.apps.vesktop.autostart = false;

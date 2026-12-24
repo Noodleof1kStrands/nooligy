@@ -22,7 +22,7 @@
 
       config = {
         # @option widget = "switch"; label = "Steam"; group = "Steam"; groupOrder = 10; order = 1;
-        programs.steam.enable = false;
+        programs.steam.enable = true;
 
         # @option widget = "switch"; label = "Autostart on boot"; group = "Steam"; groupOrder = 10; order = 2; visibleWhen.path = "programs.steam.enable"; visibleWhen.equals = true; description = "Start Steam minimized when the desktop session opens.";
         ojuny.steam.autostart = false;

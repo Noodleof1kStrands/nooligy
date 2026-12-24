@@ -52,7 +52,7 @@
         ojuny.derivedKernel.debugTracing = false;
 
         # @option widget = "switch"; label = "Enable patches"; group = "Patches"; description = "Automatically import patch- modules placed in the repository.";
-        ojuny.patches = false;
+        ojuny.patches = true;
 
         # @option widget = "text"; label = "Repository path"; group = "Paths"; groupOrder = 50; order = 10; description = "Absolute path, or a path relative to the primary user's home.";
         ojuny.repoPath = "repos/nix-flake";

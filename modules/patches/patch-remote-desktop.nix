@@ -20,7 +20,7 @@
 
       config = {
         # @option widget = "switch"; label = "Remote desktop patch"; group = "Patches"; groupOrder = 0; description = "Install the selected remote desktop clients and the session indicator.";
-        ojuny.patch.remoteDesktop.enable = false;
+        ojuny.patch.remoteDesktop.enable = true;
 
         # @option widget = "switch"; label = "Session indicator"; group = "Session indicator"; groupOrder = 50; order = 10; visibleWhen.path = "ojuny.patch.remoteDesktop.enable"; visibleWhen.equals = true; description = "Show remote and capture activity in the bar. VNC and RDP appear only while a server is listening.";
         ojuny.patch.remoteDesktop.indicator.enable = true;

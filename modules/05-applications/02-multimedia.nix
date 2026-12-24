@@ -29,7 +29,7 @@
           # @option widget = "dropdown"; label = "Image viewer"; group = "Viewers"; groupOrder = 10; order = 20; choices = [ "none" "imv" "qimgv" "gwenview" ]; description = "Image viewer for common image formats.";
           imageViewer = "imv";
           # @option widget = "switch"; label = "OBS Studio"; group = "Tools"; groupOrder = 20; order = 10;
-          obs = false;
+          obs = true;
           # @option widget = "switch"; label = "Audacity"; group = "Tools"; groupOrder = 20; order = 20;
           audacity = false;
           # @option widget = "switch"; label = "GIMP"; group = "Tools"; groupOrder = 20; order = 30;
