@@ -124,7 +124,7 @@
         ojuny.manual.tag = "";
 
         # @option widget = "text"; label = "Hostname"; group = "Identity";
-        networking.hostName = "ojuny";
+        networking.hostName = "angelique-pc";
 
         # @option widget = "switch"; label = "Automatic time zone"; group = "Time and locale"; groupOrder = 20; order = 5; description = "Use automatic-timezoned and geoclue2 to set the time zone from location.";
         ojuny.time.auto = false;
@@ -139,7 +139,7 @@
         ojuny.i18n.extraLocaleSettings = { };
 
         # @option widget = "dropdown"; label = "Console keymap"; group = "Keyboard"; description = "Used on the TTY; the Wayland layout is on the Display page."; choices = [ "us" "uk" "de" "fr" "latam" "es" "nl" "dvorak" ]; applyCommand = "localectl set-keymap %%val%%";
-        console.keyMap = "us";
+        console.keyMap = "za";
 
         boot.zswap = {
           # @option widget = "switch"; label = "Enable zswap"; description = "use zswap as a compressed swap cache"; group = "zswap"; groupOrder = 30;
@@ -156,7 +156,7 @@
         boot.kernel.sysfs.kernel.mm.transparent_hugepage.enabled = lib.mkDefault "madvise";
 
         # DO NOT CHANGE, this value is for the *initial* state and should not be changed.
-        system.stateVersion = "26.11";
+        system.stateVersion = "27.05";
       };
 
     };
