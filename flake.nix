@@ -162,6 +162,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    zen-browser = {
+      url = "github:youwen5/zen-browser-flake";
+    };
+
   };
 
   outputs =
@@ -174,7 +178,10 @@
           inputs.home-manager.flakeModules.home-manager
         ];
 
-        systems = [ "x86_64-linux" "aarch64-linux" ];
+        systems = [
+          "x86_64-linux"
+          "aarch64-linux"
+        ];
       }
     );
 }

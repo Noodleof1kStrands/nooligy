@@ -28,6 +28,7 @@
             yPos = 132;
             scale = 1.00;
             transform = "normal";
+            primary = true;
           };
           "DP-2" = {
             width = 1920;

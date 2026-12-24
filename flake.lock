@@ -2094,6 +2094,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_10": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796955874,
@@ -2531,7 +2547,8 @@
         "refind-nix": "refind-nix",
         "simple-nix-update-gui": "simple-nix-update-gui",
         "stylix": "stylix",
-        "wvkbd": "wvkbd"
+        "wvkbd": "wvkbd",
+        "zen-browser": "zen-browser"
       }
     },
     "rust-overlay": {
@@ -3105,6 +3122,24 @@
       "original": {
         "owner": "ojuny-project",
         "repo": "wvkbd",
+        "type": "github"
+      }
+    },
+    "zen-browser": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_10"
+      },
+      "locked": {
+        "lastModified": 1798110574,
+        "narHash": "sha256-R7wxfPpEVYhSjWjx75X/SZRQ/PT4WSd3/eDmKQtR3jo=",
+        "owner": "youwen5",
+        "repo": "zen-browser-flake",
+        "rev": "19962316b34b89461886609ae3bafcfaa2d896c7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "youwen5",
+        "repo": "zen-browser-flake",
         "type": "github"
       }
     }
