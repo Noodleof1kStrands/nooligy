@@ -25,7 +25,7 @@
         programs.steam.enable = true;
 
         # @option widget = "switch"; label = "Autostart on boot"; group = "Steam"; groupOrder = 10; order = 2; visibleWhen.path = "programs.steam.enable"; visibleWhen.equals = true; description = "Start Steam minimized when the desktop session opens.";
-        ojuny.steam.autostart = false;
+        ojuny.steam.autostart = true;
 
         # @option widget = "switch"; label = "Theme Steam"; group = "Steam"; groupOrder = 10; order = 3; visibleWhen.path = "programs.steam.enable"; visibleWhen.equals = true; description = "Install Millennium and the bundled Adwaita-for-Steam skin, and select it on first launch.";
         ojuny.steam.theme = true;
