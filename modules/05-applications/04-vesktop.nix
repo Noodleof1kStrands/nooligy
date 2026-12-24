@@ -26,7 +26,7 @@
         ojuny.apps.vesktop.enable = true;
 
         # @option widget = "switch"; label = "Autostart on boot"; group = "Vesktop"; groupOrder = 10; order = 2; visibleWhen.path = "ojuny.apps.vesktop.enable"; visibleWhen.equals = true; description = "Start Vesktop minimized when the desktop session opens.";
-        ojuny.apps.vesktop.autostart = false;
+        ojuny.apps.vesktop.autostart = true;
 
         environment.systemPackages = lib.mkIf config.ojuny.apps.vesktop.enable [ pkgs.vesktop ];
 
