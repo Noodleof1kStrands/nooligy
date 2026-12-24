@@ -138,7 +138,7 @@
     ];
 
     # @option widget = "dropdown"; label = "Max build jobs"; group = "Build"; groupOrder = 50; choices = [ "auto" "1" "2" "4" "8" "16" "32" ]; description = "Number of parallel build jobs; auto derives a CPU- and memory-bounded value from hardware. Explicit choices override the derived value."; order = 100;
-    ojuny.nix.maxJobs = "auto";
+    ojuny.nix.maxJobs = 4;
 
     # @option widget = "spin"; label = "Cores per job"; group = "Build"; groupOrder = 50; description = "Cores each build uses; 0 derives the value from usable hardware threads. Explicit values override the derived value."; min = 0; max = 128; order = 200;
     ojuny.nix.cores = 0;
