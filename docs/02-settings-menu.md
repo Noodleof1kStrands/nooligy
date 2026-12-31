@@ -245,11 +245,14 @@ current working set for review.
   Xbox controller support and gaming (D12). Steam is themed by default through
   Millennium and Adwaita-for-Steam; a switch turns the theming off.
 - `06-kdeconnect.nix` `[menu]`, hidden. Phone notifications, file transfer
-  and remote input. The page has no switch of its own: Valent and
-  `programs.kdeconnect` follow `desktop.ojuny.dux.plugins.dankKDEConnect.enable`
-  on the DMS plugins page. When it is on, the DMS plugin opens TCP/UDP
-  1714-1764 to local addresses only (RFC 1918, link-local and IPv6 ULA); it is
-  the one default open port.
+  and remote input. The page has no switch of its own: kcd, `sshfs` and the
+  uinput device follow `desktop.ojuny.dux.plugins.dankKDEConnect.enable` on
+  the DMS plugins page. The DMS plugin is pointed at the kcd-capable
+  dux-plugins revision and sets its backend to kcd. When it is on, the
+  firewall opens TCP/UDP 1714-1764 to local addresses only (RFC 1918,
+  link-local and IPv6 ULA); it is the one default open port. Remote input
+  uses the RemoteDesktop portal through `xdg-desktop-portal-generic` and
+  `packages/ojuny-remote-portal.nix`.
 - `08-appimage.nix` `[menu]`. App format compatibility. The AppImage half is
   the AppImage runtime and double-click handler: it enables `programs.appimage`,
   registers the binfmt handlers, installs a hidden `ojuny-appimage.desktop`
@@ -400,6 +403,14 @@ current working set for review.
 
 - `00-patches.nix` `[no menu]`. Imports every `patch-*` module under
   `modules/patches/` while `ojuny.patches` is enabled.
+- Patch modules follow the default shape in `templates/_patch.nix`: a
+  `flake.modules.nixos.patch-<name>` wrapper with the enable toggle, annotation,
+  conditional backend imports and Home Manager shared-modules link, plus
+  `flake.modules.nixos.<name>-backend` and
+  `flake.modules.homeManager.<name>-backend` modules with
+  `options = { ... };` and `config = { ... };` sections. Option assignments and
+  `@option` annotations live in the backend's plain `config` set, not in the
+  wrapper or inside a `lib.mkIf` body.
 - The template pre-includes six patches: `patch-development`, `patch-docker`,
   `patch-flatpak`, `patch-nixshell`, `patch-remote-desktop` and
   `patch-virtualization`. All six have counterparts in the `ojuny-patches`

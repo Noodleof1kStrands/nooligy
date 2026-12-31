@@ -19,7 +19,7 @@
           isNormalUser = true;
           uid = 1000;
           description = "Angelique Antoinette";
-          extraGroups = [ "networkmanager" "wheel" "video" "input" ];
+          extraGroups = [ "networkmanager" "wheel" "video" "input" "uinput" ];
           hashedPassword = "$y$j9T$4XQvk/Kbv7Q4dQRXsL0.d1$owbocduMkAy.Af5VOSh4RCZJblYoOrTQJTJ2pRcW2hD";
           openssh.authorizedKeys.keys = [ ];
           shell = pkgs.zsh;

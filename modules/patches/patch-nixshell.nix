@@ -29,11 +29,17 @@
   flake.modules.nixos.patch-nixshell =
     { config, lib, ... }:
     {
-      options.ojuny.patch.nixshell.enable = lib.mkEnableOption "the nix shell preset patch";
-      # @option widget = "switch"; label = "Nix Shell patch"; group = "Patches"; description = "Enable the Nix Shell patch.";
-      config.ojuny.patch.nixshell.enable = true;
+      options = {
+        ojuny.patch.nixshell.enable =
+          lib.mkEnableOption "the nix shell preset patch";
+      };
 
       imports = [ self.modules.nixos.nixshell-backend ];
+
+      config = {
+        # @option widget = "switch"; label = "Nix Shell patch"; group = "Patches"; description = "Enable the Nix Shell patch.";
+        ojuny.patch.nixshell.enable = true;
+      };
     };
 
   flake.modules.nixos.nixshell-backend =
@@ -47,29 +53,31 @@
       active = config.ojuny.patch.nixshell.enable && (config.ojuny.patches or true);
     in
     {
-
-      options.ojuny.apps.nixshell = {
-        enable = lib.mkOption {
-          type = lib.types.bool;
-          default = true;
-          description = "Export the configured aliases to environment.shellAliases.";
-        };
-        aliases = lib.mkOption {
-          type = lib.types.attrsOf (
-            lib.types.submodule {
-              options.packages = lib.mkOption {
-                type = lib.types.listOf lib.types.str;
-                default = [ ];
-                description = "Package names the alias opens through nix shell.";
-              };
-            }
-          );
-          default = { };
-          description = "Shell aliases keyed by alias name. Each runs nix shell followed by nixpkgs#<name> for every package.";
+      options = {
+        ojuny.apps.nixshell = {
+          enable = lib.mkOption {
+            type = lib.types.bool;
+            default = true;
+            description = "Export the configured aliases to environment.shellAliases.";
+          };
+          aliases = lib.mkOption {
+            type = lib.types.attrsOf (
+              lib.types.submodule {
+                options.packages = lib.mkOption {
+                  type = lib.types.listOf lib.types.str;
+                  default = [ ];
+                  description = "Package names the alias opens through nix shell.";
+                };
+              }
+            );
+            default = { };
+            apply = value: if active then value else { };
+            description = "Shell aliases keyed by alias name. Each runs nix shell followed by nixpkgs#<name> for every package.";
+          };
         };
       };
 
-      config = lib.mkIf active {
+      config = {
 
         # @option widget = "switch"; label = "Nix shell aliases"; group = "Aliases"; description = "Export the aliases below to the shell environment.";
         ojuny.apps.nixshell.enable = true;
@@ -166,14 +174,18 @@
         ];
 
         # Derived, no @option: every non-empty alias becomes "nix shell nixpkgs#<name> ...".
-        assertions = lib.mapAttrsToList (name: alias: {
-          assertion = lib.all lib.isString alias.packages;
-          message = "patch-nixshell: alias ${name} packages must be package names, not packages.";
-        }) config.ojuny.apps.nixshell.aliases;
+        assertions = lib.mkIf active (
+          lib.mapAttrsToList (name: alias: {
+            assertion = lib.all lib.isString alias.packages;
+            message = "patch-nixshell: alias ${name} packages must be package names, not packages.";
+          }) config.ojuny.apps.nixshell.aliases
+        );
 
-        environment.shellAliases = lib.mapAttrs (
-          _: entry: "nix shell ${lib.concatMapStringsSep " " (name: "nixpkgs#${name}") entry.packages}"
-        ) (lib.filterAttrs (_: entry: entry.packages != [ ]) config.ojuny.apps.nixshell.aliases);
+        environment.shellAliases = lib.mkIf active (
+          lib.mapAttrs (
+            _: entry: "nix shell ${lib.concatMapStringsSep " " (name: "nixpkgs#${name}") entry.packages}"
+          ) (lib.filterAttrs (_: entry: entry.packages != [ ]) config.ojuny.apps.nixshell.aliases)
+        );
 
         /*
           @insert

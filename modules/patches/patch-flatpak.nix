@@ -15,12 +15,16 @@
   flake.modules.nixos."patch-flatpak" =
     { config, lib, ... }:
     {
-      options.ojuny.patch.flatpak.enable = lib.mkEnableOption "the Flatpak patch";
-
-      # @option widget = "switch"; label = "Flatpak patch"; group = "Patches"; description = "Enable Flatpak and the Bazaar application store.";
-      config.ojuny.patch.flatpak.enable = true;
+      options = {
+        ojuny.patch.flatpak.enable = lib.mkEnableOption "the Flatpak patch";
+      };
 
       imports = [ self.modules.nixos.flatpak-backend ];
+
+      config = {
+        # @option widget = "switch"; label = "Flatpak patch"; group = "Patches"; description = "Enable Flatpak and the Bazaar application store.";
+        ojuny.patch.flatpak.enable = true;
+      };
     };
 
   flake.modules.nixos.flatpak-backend =
@@ -32,12 +36,9 @@
     }:
     let
       active = config.ojuny.patch.flatpak.enable && (config.ojuny.patches or true);
-      cfg = config.ojuny.patch.flatpak // {
-        enable = active;
-      };
     in
     {
-      config = lib.mkIf cfg.enable {
+      config = lib.mkIf active {
         # @option widget = "switch"; label = "Flatpak service"; group = "Flatpak"; description = "Enable the Flatpak service and its xdg portal integration. Bazaar prompts to add the Flathub remote on first launch; this patch does not add a remote by itself.";
         services.flatpak.enable = true;
 

@@ -9,7 +9,14 @@
     # takes effect while this is on.
     desktop.ojuny.enable = true;
 
-    xdg.portal.config.common.default = "*";
+    xdg.portal.extraPortals = [
+      (import ../../packages/ojuny-remote-portal.nix { inherit pkgs; })
+    ];
+
+    xdg.portal.config.common = {
+      default = "*";
+      "org.freedesktop.impl.portal.RemoteDesktop" = [ "ojuny-remote" ];
+    };
   };
 
 }
